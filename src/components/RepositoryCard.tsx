@@ -1,6 +1,7 @@
 import { graphql, useFragment } from 'react-relay'
 import type { RepositoryCard_repository$key } from '../__generated__/RepositoryCard_repository.graphql'
 import BookmarkButton from './BookmarkButton'
+import StarButton from './StarButton'
 import { formatCompact, formatRelativeTime } from '../utils/format'
 import styles from './RepositoryCard.module.css'
 
@@ -46,7 +47,7 @@ const fragment = graphql`
       avatarUrl(size: 80)
       url
     }
-    viewerHasStarred
+    ...StarButton_repository
   }
 `
 
@@ -75,6 +76,7 @@ export default function RepositoryCard({ repository }: Props) {
           </div>
         </div>
         <div className={styles.actions}>
+          <StarButton repository={data} />
           <BookmarkButton
             snapshot={{
               id: data.id,
@@ -113,7 +115,6 @@ export default function RepositoryCard({ repository }: Props) {
             {data.primaryLanguage.name}
           </span>
         )}
-        <span className={styles.metric}>★ {formatCompact(data.stargazerCount)}</span>
         <span className={styles.metric}>⑂ {formatCompact(data.forkCount)}</span>
         <span className={styles.metric}>👁 {formatCompact(data.watchers.totalCount)}</span>
         <span className={styles.metric}>🐛 {formatCompact(data.issues.totalCount)}</span>

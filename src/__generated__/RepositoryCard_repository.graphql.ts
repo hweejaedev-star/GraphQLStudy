@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<3f33ed7a1d21e041b0cc938da43574d3>>
+ * @generated SignedSource<<730844e6b2e0085e2ffbedd478fbee59>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -48,10 +48,10 @@ export type RepositoryCard_repository$data = {
   };
   readonly stargazerCount: number;
   readonly url: any;
-  readonly viewerHasStarred: boolean;
   readonly watchers: {
     readonly totalCount: number;
   };
+  readonly " $fragmentSpreads": FragmentRefs<"StarButton_repository">;
   readonly " $fragmentType": "RepositoryCard_repository";
 };
 export type RepositoryCard_repository$key = {
@@ -308,11 +308,9 @@ return {
       "storageKey": null
     },
     {
-      "alias": null,
       "args": null,
-      "kind": "ScalarField",
-      "name": "viewerHasStarred",
-      "storageKey": null
+      "kind": "FragmentSpread",
+      "name": "StarButton_repository"
     }
   ],
   "type": "Repository",
@@ -320,6 +318,6 @@ return {
 };
 })();
 
-(node as any).hash = "c1d5ec38964f9b7b8a527434fbeb0efb";
+(node as any).hash = "ed01bb10a7c9012d4d405cce52f16abf";
 
 export default node;

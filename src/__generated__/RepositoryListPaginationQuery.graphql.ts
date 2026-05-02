@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<cb61b7b7222bef9c64ebc1553ce3ddfd>>
+ * @generated SignedSource<<e1fb28509d9085808db29a8e19f0dfc5>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -457,12 +457,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "b342c732ecdfda379b076080d41d6d41",
+    "cacheID": "8643e8004a2adbfac079f373dd052cc5",
     "id": null,
     "metadata": {},
     "name": "RepositoryListPaginationQuery",
     "operationKind": "query",
-    "text": "query RepositoryListPaginationQuery(\n  $after: String\n  $first: Int = 20\n  $query: String!\n) {\n  ...RepositoryList_search_1Tyy4D\n}\n\nfragment RepositoryCard_repository on Repository {\n  id\n  nameWithOwner\n  url\n  description\n  homepageUrl\n  stargazerCount\n  forkCount\n  watchers {\n    totalCount\n  }\n  issues(states: OPEN) {\n    totalCount\n  }\n  pullRequests(states: OPEN) {\n    totalCount\n  }\n  primaryLanguage {\n    name\n    color\n    id\n  }\n  licenseInfo {\n    name\n    spdxId\n    id\n  }\n  pushedAt\n  isArchived\n  isFork\n  isPrivate\n  repositoryTopics(first: 6) {\n    nodes {\n      topic {\n        name\n        id\n      }\n      id\n    }\n  }\n  owner {\n    __typename\n    login\n    avatarUrl(size: 80)\n    url\n    id\n  }\n  viewerHasStarred\n}\n\nfragment RepositoryList_search_1Tyy4D on Query {\n  search(query: $query, type: REPOSITORY, first: $first, after: $after) {\n    repositoryCount\n    edges {\n      node {\n        __typename\n        ... on Repository {\n          id\n          ...RepositoryCard_repository\n        }\n        ... on Node {\n          __isNode: __typename\n          id\n        }\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n"
+    "text": "query RepositoryListPaginationQuery(\n  $after: String\n  $first: Int = 20\n  $query: String!\n) {\n  ...RepositoryList_search_1Tyy4D\n}\n\nfragment RepositoryCard_repository on Repository {\n  id\n  nameWithOwner\n  url\n  description\n  homepageUrl\n  stargazerCount\n  forkCount\n  watchers {\n    totalCount\n  }\n  issues(states: OPEN) {\n    totalCount\n  }\n  pullRequests(states: OPEN) {\n    totalCount\n  }\n  primaryLanguage {\n    name\n    color\n    id\n  }\n  licenseInfo {\n    name\n    spdxId\n    id\n  }\n  pushedAt\n  isArchived\n  isFork\n  isPrivate\n  repositoryTopics(first: 6) {\n    nodes {\n      topic {\n        name\n        id\n      }\n      id\n    }\n  }\n  owner {\n    __typename\n    login\n    avatarUrl(size: 80)\n    url\n    id\n  }\n  ...StarButton_repository\n}\n\nfragment RepositoryList_search_1Tyy4D on Query {\n  search(query: $query, type: REPOSITORY, first: $first, after: $after) {\n    repositoryCount\n    edges {\n      node {\n        __typename\n        ... on Repository {\n          id\n          ...RepositoryCard_repository\n        }\n        ... on Node {\n          __isNode: __typename\n          id\n        }\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment StarButton_repository on Repository {\n  id\n  viewerHasStarred\n  stargazerCount\n}\n"
   }
 };
 })();
