@@ -8,7 +8,7 @@ export default function BookmarkPanel() {
   if (items.length === 0) return null
 
   return (
-    <details className={styles.panel} open>
+    <details className={styles.panel}>
       <summary className={styles.summary}>
         <span className={styles.summaryTitle}>
           🔖 내 북마크
