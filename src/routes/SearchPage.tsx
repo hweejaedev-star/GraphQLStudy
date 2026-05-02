@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import SearchBar from '../components/SearchBar'
 import SearchResults from '../components/SearchResults'
 import ErrorBoundary from '../components/ErrorBoundary'
+import BookmarkPanel from '../components/BookmarkPanel'
 import { useSearchQueryParam } from '../hooks/useSearchQueryParam'
 import styles from './SearchPage.module.css'
 
@@ -31,6 +32,7 @@ export default function SearchPage() {
     <main className={styles.page}>
       <h1 className={styles.heading}>GitHub Repository 검색</h1>
       <SearchBar />
+      <BookmarkPanel />
 
       {query ? (
         <ErrorBoundary

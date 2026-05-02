@@ -1,5 +1,6 @@
 import { graphql, useFragment } from 'react-relay'
 import type { RepositoryCard_repository$key } from '../__generated__/RepositoryCard_repository.graphql'
+import BookmarkButton from './BookmarkButton'
 import { formatCompact, formatRelativeTime } from '../utils/format'
 import styles from './RepositoryCard.module.css'
 
@@ -72,6 +73,18 @@ export default function RepositoryCard({ repository }: Props) {
             {data.isFork && <span className={styles.badge}>Fork</span>}
             {data.isPrivate && <span className={styles.badge}>Private</span>}
           </div>
+        </div>
+        <div className={styles.actions}>
+          <BookmarkButton
+            snapshot={{
+              id: data.id,
+              nameWithOwner: data.nameWithOwner,
+              url: data.url,
+              description: data.description ?? null,
+              primaryLanguage: data.primaryLanguage?.name ?? null,
+              stargazerCount: data.stargazerCount,
+            }}
+          />
         </div>
       </header>
 
